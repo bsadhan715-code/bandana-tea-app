@@ -3,6 +3,48 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17120d"><title>Bandana Tea Business</title>
+  /* BANDANA TEA - ROYAL BLACK & GOLD BILL */
+.invoice, #invoice, .bill, #bill,
+.invoice-container, .bill-container {
+  background: #fffdf7 !important;
+  border: 2px solid #c9a23f !important;
+  border-radius: 12px !important;
+  padding: 18px !important;
+  box-shadow: 0 4px 18px rgba(0,0,0,.15) !important;
+}
+
+.invoice-header, .bill-header,
+#invoiceHeader, #billHeader {
+  background: linear-gradient(135deg,#111,#292016) !important;
+  color: #e5c36b !important;
+  padding: 20px !important;
+  border-bottom: 3px solid #c9a23f !important;
+}
+
+.invoice table th, .bill table th,
+#invoice table th, #bill table th {
+  background: #211b13 !important;
+  color: #e5c36b !important;
+}
+
+.invoice table, .bill table,
+#invoice table, #bill table {
+  border-color: #c9a23f !important;
+}
+
+.invoice table td, .bill table td {
+  border-color: #dfc783 !important;
+}
+
+@media print {
+  body { background: white !important; }
+  .invoice, #invoice, .bill, #bill {
+    border: 2px solid #c9a23f !important;
+    box-shadow: none !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+}
 <style>
 :root{--bg:#f5f2ec;--ink:#211a12;--gold:#c89b45;--dark:#17120d;--card:#fff;--muted:#746b60;--line:#e8e0d4}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
