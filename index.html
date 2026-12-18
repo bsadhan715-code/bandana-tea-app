@@ -1,265 +1,114 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bandana Tea Billing</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17120d"><title>Bandana Tea Business</title>
 <style>
-:root{--gold:#d6ad55;--black:#151515}
-*{box-sizing:border-box}
-body{margin:0;background:#eee;font-family:Arial,sans-serif;color:#222}
-header{background:#151515;color:#fff;padding:18px;text-align:center;border-bottom:4px solid var(--gold)}
-.logo{width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;margin:auto;display:grid;place-items:center;color:var(--gold);font-size:28px}
-header h1{color:var(--gold);margin:8px 0 3px;letter-spacing:2px}
-header p{margin:0;font-size:12px;color:#ddd}
-.container{max-width:850px;margin:18px auto;padding:12px}
-.panel{background:white;padding:16px;border-radius:10px;margin-bottom:14px;box-shadow:0 2px 8px #0001}
-h3{margin:0 0 12px;color:#8b6723;border-bottom:1px solid #ddd;padding-bottom:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:6px;font-size:14px}
-textarea{resize:vertical}
-label{font-size:12px;color:#555;display:block;margin-bottom:4px}
-.field{margin-bottom:10px}
-button{border:0;border-radius:6px;padding:12px 15px;background:#171717;color:#e6bd65;font-weight:bold;cursor:pointer}
-button.gold{background:#bd9140;color:#fff}
-button.red{background:#a83232;color:white}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{background:#171717;color:#e6bd65}
-th,td{padding:8px;border:1px solid #ddd;text-align:center}
-td input{padding:7px;min-width:55px}
-.total{margin-left:auto;max-width:270px}
-.total div{display:flex;justify-content:space-between;padding:7px;border-bottom:1px solid #ddd}
-.grand{font-size:20px;font-weight:bold;color:#986d20}
-.invoice-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.invoice-logo{font-size:26px;color:#b58b39;font-weight:bold}
-.small{font-size:12px;color:#555;line-height:1.6}
-.footer{text-align:center;border-top:2px solid #c6a052;margin-top:20px;padding-top:12px;font-size:12px}
-@media(max-width:550px){
- .grid{grid-template-columns:1fr}
- .container{padding:8px}
- .panel{padding:12px}
- table{font-size:11px}
- th,td{padding:5px}
- td input{font-size:11px;padding:6px}
- .actions button{flex:1}
-}
-@media print{
- @page{size:A4;margin:12mm}
- body{background:white}
- header,.no-print,.editor{display:none!important}
- .container{max-width:none;margin:0;padding:0}
- .panel{box-shadow:none;border-radius:0;margin:0;padding:12px}
- #invoice{display:block!important}
- #invoice table{font-size:12px}
- #invoice th,#invoice td{padding:10px}
-}
-</style>
-</head>
+:root{--bg:#f5f2ec;--ink:#211a12;--gold:#c89b45;--dark:#17120d;--card:#fff;--muted:#746b60;--line:#e8e0d4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+header{background:linear-gradient(120deg,#17120d,#3a2b18);color:#fff;padding:18px 16px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:var(--gold);display:grid;place-items:center;color:#21180b;font-size:25px;font-weight:bold}
+h1{font-size:20px;margin:0}.sub{font-size:11px;color:#e6d6b7;margin-top:4px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#211a12;position:sticky;top:82px;z-index:4}
+nav button{border:1px solid #5b4930;background:#302516;color:#f7ead0;border-radius:20px;padding:9px 13px;white-space:nowrap}
+nav button.active{background:var(--gold);color:#21180b;border-color:var(--gold);font-weight:bold}
+main{max-width:1100px;margin:auto;padding:14px}.page{display:none}.page.active{display:block}
+h2{font-size:20px;margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #2818000b}
+.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:8px;color:#5b3c0b}
+label{display:block;font-size:13px;color:#5f5549;margin:9px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d9d0c3;border-radius:9px;background:#fff;font-size:15px;color:#211a12}
+textarea{min-height:70px}button{cursor:pointer}
+.btn{border:0;border-radius:9px;background:var(--dark);color:#fff;padding:11px 14px;margin:5px 4px 5px 0;font-weight:600}
+.btn.gold{background:var(--gold);color:#21180b}.btn.light{background:#eee7dc;color:#302516}.btn.red{background:#a52d25}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.actions{display:flex;flex-wrap:wrap;gap:5px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f7f1e7}
+.tablewrap{overflow:auto}.total{font-size:20px;font-weight:bold;text-align:right;padding:12px}
+.muted{color:var(--muted);font-size:12px}.pill{display:inline-block;background:#f2e7d2;border-radius:20px;padding:4px 8px;font-size:11px}
+.empty{text-align:center;padding:22px;color:var(--muted)}
+#billPrint{background:white;color:#111;padding:18px;border:1px solid #ddd;margin-top:12px}
+.invoice-head{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #9a742f;padding-bottom:12px}
+.invoice-head h2{margin:0;color:#4c3512}.invoice-meta{text-align:right;font-size:12px}
+@media(min-width:700px){.row.three{grid-template-columns:repeat(3,1fr)}main{padding:22px}nav{justify-content:center}}
+@media print{body{background:#fff}header,nav,main>.page:not(#billing),#billing>h2,#billing>.no-print{display:none!important}main{padding:0;max-width:none}#billing{display:block!important}#billPrint{border:0;margin:0;padding:8mm}.no-print{display:none!important}}
+</style></head>
 <body>
+<header><div class="brand"><div class="logo">茶</div><div><h1 id="brandTitle">Bandana Tea</h1><div class="sub">BUSINESS MANAGEMENT SYSTEM</div></div></div></header>
+<nav id="tabs">
+<button class="active" data-page="home">Dashboard</button><button data-page="billing">Billing</button><button data-page="customers">Customers</button><button data-page="products">Products / Stock</button><button data-page="purchase">Purchase</button><button data-page="history">Bill History</button><button data-page="reports">Reports</button><button data-page="settings">Settings</button>
+</nav>
+<main>
+<section class="page active" id="home"><h2>Business Dashboard</h2><div class="grid">
+<div class="card stat"><small>Total Sales</small><strong id="dSales">₹0</strong></div><div class="card stat"><small>Total Purchase</small><strong id="dPurchase">₹0</strong></div><div class="card stat"><small>Due Amount</small><strong id="dDue">₹0</strong></div><div class="card stat"><small>Stock Items</small><strong id="dStock">0</strong></div></div>
+<div class="panel"><h3>Quick Actions</h3><button class="btn gold" onclick="showPage('billing')">＋ Create New Bill</button><button class="btn" onclick="showPage('products')">Manage Stock</button><button class="btn light" onclick="showPage('reports')">View Reports</button></div>
+<div class="panel"><h3>Recent Bills</h3><div id="recentBills"></div></div></section>
 
-<header>
- <div class="logo">☕</div>
- <h1>BANDANA TEA</h1>
- <p>PREMIUM TEA • QUALITY & TRUST</p>
-</header>
-
-<div class="container">
-
-<div class="panel editor">
- <h3>Business Details – Edit Anytime</h3>
- <div class="grid">
-  <div class="field"><label>Business Name</label><input id="business" value="Bandana Tea"></div>
-  <div class="field"><label>Mobile Number</label><input id="phone" placeholder="Your mobile number"></div>
-  <div class="field"><label>Address</label><input id="address" value="Santipur, Nadia, West Bengal"></div>
-  <div class="field"><label>GSTIN</label><input id="gst" placeholder="Enter GSTIN"></div>
-  <div class="field"><label>PAN</label><input id="pan" placeholder="Enter PAN"></div>
- </div>
- <button onclick="saveBusiness()">Save Business Details</button>
+<section class="page" id="billing"><h2>নতুন বিল তৈরি</h2><div class="panel no-print">
+<div class="row"><div><label>Invoice Number</label><input id="invNo" readonly></div><div><label>Date</label><input type="date" id="invDate"></div></div>
+<label>Customer Name</label><input id="billCustomer" list="customerOptions" placeholder="Customer name"><datalist id="customerOptions"></datalist>
+<div class="row"><div><label>Mobile Number</label><input id="billMobile" inputmode="tel" placeholder="Mobile"></div><div><label>Payment Received (₹)</label><input id="paid" type="number" min="0" value="0"></div></div>
+<div class="row"><div><label>Product</label><select id="billProduct"></select></div><div><label>Quantity</label><input id="billQty" type="number" min=".01" step=".01" value="1"></div></div>
+<button class="btn gold" onclick="addToCart()">Add Product</button>
+<div class="tablewrap"><table><thead><tr><th>Product</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr></thead><tbody id="cartRows"></tbody></table></div>
+<div class="row"><div><label>Discount (₹)</label><input id="discount" type="number" min="0" value="0" oninput="renderCart()"></div><div><label>Notes</label><input id="billNote" placeholder="Optional"></div></div>
+<div class="total" id="billTotal">Total: ₹0.00</div><button class="btn gold" onclick="saveBill()">Save Bill</button><button class="btn light" onclick="clearBill()">Clear</button>
 </div>
+<div id="billPrint"><div class="invoice-head"><div><h2 id="printName">Bandana Tea</h2><div id="printAddress"></div><div id="printContact"></div><div id="printTax"></div></div><div class="invoice-meta"><b>TAX / RETAIL INVOICE</b><div id="printInv"></div><div id="printDate"></div></div></div>
+<div style="padding:12px 0">Bill To: <b id="printCustomer">—</b><br><span id="printMobile"></span></div>
+<table><thead><tr><th>Sl.</th><th>Product</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody id="printRows"></tbody></table>
+<div class="total" id="printTotal">Total: ₹0.00</div><div style="text-align:right;font-size:13px" id="printPaid"></div><p id="printNote" style="font-size:12px"></p><div style="display:flex;justify-content:space-between;margin-top:35px;font-size:12px"><span>Thank you for your business!</span><span>Authorized Signature</span></div></div>
+<div class="actions no-print"><button class="btn" onclick="window.print()">Print / Save PDF</button><button class="btn" onclick="shareBill()">Share Bill Text on WhatsApp</button></div></section>
 
-<div class="panel editor">
- <h3>Customer Details</h3>
- <div class="grid">
-  <div class="field"><label>Customer Name</label><input id="customer" placeholder="Customer name"></div>
-  <div class="field"><label>Customer Mobile</label><input id="customerPhone" placeholder="Mobile number"></div>
-  <div class="field"><label>Customer Address</label><input id="customerAddress" placeholder="Address"></div>
-  <div class="field"><label>Invoice Number</label><input id="invoiceNo"></div>
-  <div class="field"><label>Invoice Date</label><input type="date" id="date"></div>
- </div>
-</div>
+<section class="page" id="customers"><h2>Customer Management</h2><div class="panel"><div class="row"><div><label>Customer Name</label><input id="cName"></div><div><label>Mobile</label><input id="cMobile"></div></div><label>Address</label><textarea id="cAddress"></textarea><button class="btn gold" onclick="addCustomer()">Save Customer</button></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Name / Mobile</th><th>Address</th><th>Due</th><th>Action</th></tr></thead><tbody id="customerRows"></tbody></table></div></div></section>
 
-<div class="panel editor">
- <h3>Product Details</h3>
- <div style="overflow-x:auto">
- <table>
- <thead><tr><th>Product</th><th>Qty (KG)</th><th>Rate ₹</th><th>Amount ₹</th><th class="no-print">X</th></tr></thead>
- <tbody id="items"></tbody>
- </table>
- </div>
- <div class="actions">
- <button onclick="addItem()">+ Add Product</button>
- </div>
- <div class="grid">
-  <div class="field"><label>Discount ₹</label><input type="number" id="discount" value="0" oninput="calculate()"></div>
-  <div class="field"><label>Paid Amount ₹</label><input type="number" id="paid" value="0" oninput="calculate()"></div>
- </div>
-</div>
+<section class="page" id="products"><h2>Products & Stock</h2><div class="panel"><div class="row three"><div><label>Product Name</label><input id="pName" placeholder="Assam CTC 1kg"></div><div><label>Purchase Rate (₹)</label><input id="pCost" type="number" min="0"></div><div><label>Sale Rate (₹)</label><input id="pRate" type="number" min="0"></div></div><div class="row"><div><label>Opening Stock (Qty)</label><input id="pStock" type="number" min="0" step=".01"></div><div><label>Unit</label><select id="pUnit"><option>Kg</option><option>Packet</option><option>Pcs</option><option>Bag</option></select></div></div><button class="btn gold" onclick="addProduct()">Save Product</button></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Product</th><th>Stock</th><th>Cost</th><th>Sale Rate</th><th>Action</th></tr></thead><tbody id="productRows"></tbody></table></div></div></section>
 
-<div class="panel" id="invoice">
- <div class="invoice-head">
-  <div>
-   <div class="invoice-logo">☕ BANDANA TEA</div>
-   <div class="small" id="billAddress"></div>
-   <div class="small" id="billContact"></div>
-   <div class="small" id="billGST"></div>
-   <div class="small" id="billPAN"></div>
-  </div>
-  <div style="text-align:right">
-   <b>TAX / SALES INVOICE</b>
-   <div class="small">Invoice: <span id="outNo"></span></div>
-   <div class="small">Date: <span id="outDate"></span></div>
-  </div>
- </div>
- <hr style="border:0;border-top:2px solid #c4a052;margin:16px 0">
- <b>Bill To:</b>
- <div id="outCustomer" style="margin-top:6px"></div>
- <div class="small" id="outCustomerInfo"></div>
- <div style="overflow-x:auto;margin-top:18px">
- <table>
-  <thead><tr><th>SL</th><th>Product</th><th>Qty (KG)</th><th>Rate ₹</th><th>Amount ₹</th></tr></thead>
-  <tbody id="billItems"></tbody>
- </table>
- </div>
- <div class="total">
-  <div><span>Subtotal</span><b>₹ <span id="subtotal">0.00</span></b></div>
-  <div><span>Discount</span><b>₹ <span id="outDiscount">0.00</span></b></div>
-  <div class="grand"><span>Grand Total</span><span>₹ <span id="grand">0.00</span></span></div>
-  <div><span>Paid</span><b>₹ <span id="outPaid">0.00</span></b></div>
-  <div><span>Due</span><b>₹ <span id="due">0.00</span></b></div>
- </div>
- <div class="footer">
-  <b>Thank You for Your Business!</b><br>
-  BANDANA TEA • QUALITY & TRUST<br>
-  <br>Authorized Signature: __________________
- </div>
-</div>
+<section class="page" id="purchase"><h2>Purchase Entry</h2><div class="panel"><label>Supplier Name</label><input id="supplier" placeholder="Supplier"><div class="row"><div><label>Product</label><select id="purchaseProduct"></select></div><div><label>Quantity</label><input id="purchaseQty" type="number" min=".01" step=".01"></div></div><div class="row"><div><label>Rate (₹)</label><input id="purchaseRate" type="number" min="0"></div><div><label>Date</label><input id="purchaseDate" type="date"></div></div><button class="btn gold" onclick="savePurchase()">Save Purchase & Add Stock</button></div><div class="panel"><h3>Purchase History</h3><div id="purchaseRows"></div></div></section>
 
-<div class="panel no-print">
- <h3>Bill Actions</h3>
- <div class="actions">
-  <button class="gold" onclick="window.print()">Print / Save PDF</button>
-  <button onclick="shareBill()">WhatsApp Share</button>
-  <button onclick="newBill()">New Bill</button>
- </div>
- <p class="small">PDF-এর জন্য Print / Save PDF চাপুন এবং ফোনের Print অপশন থেকে Save as PDF নির্বাচন করুন।</p>
-</div>
+<section class="page" id="history"><h2>Bill History</h2><div class="panel"><input id="historySearch" placeholder="Search invoice / customer / mobile" oninput="renderHistory()"><div class="tablewrap"><table><thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Total</th><th>Due</th><th>Action</th></tr></thead><tbody id="historyRows"></tbody></table></div></div></section>
 
-</div>
+<section class="page" id="reports"><h2>Sales & Profit/Loss Report</h2><div class="grid"><div class="card stat"><small>Sales Total</small><strong id="rSales">₹0</strong></div><div class="card stat"><small>Purchase Total</small><strong id="rPurchase">₹0</strong></div><div class="card stat"><small>Estimated Gross Profit</small><strong id="rProfit">₹0</strong></div><div class="card stat"><small>Outstanding Due</small><strong id="rDue">₹0</strong></div></div><div class="panel"><p class="muted">Profit estimate = sold quantity × product purchase cost বাদ দিয়ে বিক্রির মূল্য। অন্যান্য খরচ এখানে ধরা হয়নি।</p><button class="btn light" onclick="exportCSV()">Download Bills CSV</button></div></section>
 
+<section class="page" id="settings"><h2>Business Settings</h2><div class="panel"><label>Business Name</label><input id="sName"><label>Address</label><textarea id="sAddress"></textarea><div class="row"><div><label>Mobile Number</label><input id="sMobile"></div><div><label>Email (optional)</label><input id="sEmail"></div></div><div class="row"><div><label>GSTIN</label><input id="sGST"></div><div><label>PAN</label><input id="sPAN"></div></div><button class="btn gold" onclick="saveSettings()">Save Business Details</button></div><div class="panel"><h3>Data Backup</h3><p class="muted">Backup ফাইল ডাউনলোড করে নিরাপদে রাখুন। অন্য ফোনে Restore করলে ডেটা ফেরত আসবে।</p><button class="btn" onclick="backupData()">Download Backup</button><label>Restore Backup File</label><input type="file" id="restoreFile" accept=".json,application/json" onchange="restoreData(event)"><button class="btn red" onclick="clearAll()">Delete All App Data</button></div></section>
+</main>
 <script>
-let count=0;
-const $=id=>document.getElementById(id);
-function addItem(name="",qty="",rate=""){
- count++;
- let tr=document.createElement("tr");
- tr.innerHTML=`
- <td><input placeholder="Tea name" value="${name}" class="pname" oninput="calculate()"></td>
- <td><input type="number" min="0" step="0.01" value="${qty}" class="qty" oninput="calculate()"></td>
- <td><input type="number" min="0" step="0.01" value="${rate}" class="rate" oninput="calculate()"></td>
- <td class="amount">0.00</td>
- <td class="no-print"><button class="red" onclick="this.closest('tr').remove();calculate()">X</button></td>`;
- $("items").appendChild(tr);
- calculate();
-}
-function money(n){return (Number(n)||0).toFixed(2)}
-function calculate(){
- let subtotal=0;
- $("billItems").innerHTML="";
- [...$("items").rows].forEach((tr,i)=>{
- let name=tr.querySelector(".pname").value;
- let qty=Number(tr.querySelector(".qty").value)||0;
- let rate=Number(tr.querySelector(".rate").value)||0;
- let amount=qty*rate;
- subtotal+=amount;
- tr.querySelector(".amount").textContent=money(amount);
- let row=document.createElement("tr");
- [i+1,name, money(qty),money(rate),money(amount)].forEach(v=>{
-  let td=document.createElement("td");
-  td.textContent=v;
-  row.appendChild(td);
- });
- $("billItems").appendChild(row);
- });
- let discount=Number($("discount").value)||0;
- let grand=Math.max(0,subtotal-discount);
- let paid=Number($("paid").value)||0;
- let due=grand-paid;
- $("subtotal").textContent=money(subtotal);
- $("outDiscount").textContent=money(discount);
- $("grand").textContent=money(grand);
- $("outPaid").textContent=money(paid);
- $("due").textContent=money(due);
- updateHeader();
-}
-function updateHeader(){
- $("billAddress").textContent=$("address").value;
- $("billContact").textContent="Mobile: "+$("phone").value;
- $("billGST").textContent="GSTIN: "+$("gst").value;
- $("billPAN").textContent="PAN: "+$("pan").value;
- $("outNo").textContent=$("invoiceNo").value;
- $("outDate").textContent=$("date").value;
- $("outCustomer").textContent=$("customer").value;
- $("outCustomerInfo").textContent="Mobile: "+$("customerPhone").value+" | Address: "+$("customerAddress").value;
- document.querySelector(".invoice-logo").textContent="☕ "+$("business").value.toUpperCase();
-}
-function saveBusiness(){
- let data={};
- ["business","phone","address","gst","pan"].forEach(k=>data[k]=$(k).value);
- localStorage.setItem("bandanaBusiness",JSON.stringify(data));
- alert("Business details saved!");
-}
-function loadBusiness(){
- try{
- let d=JSON.parse(localStorage.getItem("bandanaBusiness")||"{}");
- Object.keys(d).forEach(k=>$(k).value=d[k]);
- }catch(e){}
-}
-function newBill(){
- if(!confirm("Start a new bill?"))return;
- $("customer").value="";
- $("customerPhone").value="";
- $("customerAddress").value="";
- $("invoiceNo").value="BT-"+Date.now().toString().slice(-7);
- $("date").value=new Date().toISOString().slice(0,10);
- $("items").innerHTML="";
- $("discount").value=0;
- $("paid").value=0;
- addItem();
-}
-function shareBill(){
- calculate();
- let msg="BANDANA TEA\nInvoice: "+$("invoiceNo").value+
- "\nCustomer: "+$("customer").value+
- "\nTotal: Rs. "+$("grand").textContent+
- "\nPaid: Rs. "+$("outPaid").textContent+
- "\nDue: Rs. "+$("due").textContent+
- "\nThank you!";
- let url="https://wa.me/"+$("customerPhone").value.replace(/\D/g,"")+"?text="+encodeURIComponent(msg);
- if($("customerPhone").value.replace(/\D/g,"").length>=10){
-  window.open(url,"_blank");
- }else{
-  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
- }
-}
-loadBusiness();
-$("invoiceNo").value="BT-"+Date.now().toString().slice(-7);
-$("date").value=new Date().toISOString().slice(0,10);
-addItem();
-["business","phone","address","gst","pan","customer","customerPhone","customerAddress","invoiceNo","date"].forEach(k=>{
- $(k).addEventListener("input",updateHeader);
-});
-</script>
-</body>
-</html>
+const KEY='bandanaTeaBusinessV3';
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{settings:{name:'Bandana Tea',address:'Santipur, Nadia, West Bengal',mobile:'',email:'',gst:'',pan:''},products:[],customers:[],bills:[],purchases:[]};
+let cart=[];
+const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toFixed(2), today=()=>new Date().toISOString().slice(0,10);
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));refresh()}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='billing')prepareBill()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function refresh(){renderDashboard();renderProducts();renderCustomers();renderHistory();renderPurchases();renderReports();fillSelects();applySettings()}
+function applySettings(){let s=db.settings;$('brandTitle').textContent=s.name||'Bandana Tea';$('printName').textContent=s.name||'Bandana Tea';$('printAddress').textContent=s.address||'';$('printContact').textContent=(s.mobile?'Mobile: '+s.mobile+' ':'')+(s.email?' | '+s.email:'');$('printTax').textContent=(s.gst?'GSTIN: '+s.gst+' ':'')+(s.pan?'PAN: '+s.pan:'');$('sName').value=s.name||'';$('sAddress').value=s.address||'';$('sMobile').value=s.mobile||'';$('sEmail').value=s.email||'';$('sGST').value=s.gst||'';$('sPAN').value=s.pan||''}
+function saveSettings(){db.settings={name:$('sName').value.trim()||'Bandana Tea',address:$('sAddress').value,mobile:$('sMobile').value,email:$('sEmail').value,gst:$('sGST').value,pan:$('sPAN').value};persist();alert('Business details saved')}
+function fillSelects(){let opts=db.products.map(p=>`<option value="${p.id}">${esc(p.name)} (${p.stock} ${p.unit})</option>`).join('');$('billProduct').innerHTML=opts||'<option value="">Add product first</option>';$('purchaseProduct').innerHTML=opts||'<option value="">Add product first</option>';$('customerOptions').innerHTML=db.customers.map(c=>`<option value="${esc(c.name)}">`).join('')}
+function prepareBill(){if(!$('invDate').value)$('invDate').value=today();if(!$('invNo').value)$('invNo').value='BT-'+String(Date.now()).slice(-7);renderCart()}
+function addProduct(){let name=$('pName').value.trim();if(!name)return alert('Product name দিন');db.products.push({id:Date.now()+Math.random(),name,cost:+$('pCost').value||0,rate:+$('pRate').value||0,stock:+$('pStock').value||0,unit:$('pUnit').value});['pName','pCost','pRate','pStock'].forEach(x=>$(x).value='');persist()}
+function renderProducts(){$('productRows').innerHTML=db.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.stock} ${p.unit}</td><td>${money(p.cost)}</td><td>${money(p.rate)}</td><td><button class="btn light" onclick="editProduct('${p.id}')">Edit</button><button class="btn red" onclick="deleteProduct('${p.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="5">No products yet</td></tr>'}
+function editProduct(id){let p=db.products.find(x=>String(x.id)===id);if(!p)return;let n=prompt('Product name',p.name);if(n===null)return;p.name=n;p.cost=+(prompt('Purchase rate',p.cost)??p.cost);p.rate=+(prompt('Sale rate',p.rate)??p.rate);p.stock=+(prompt('Current stock',p.stock)??p.stock);persist()}
+function deleteProduct(id){if(confirm('এই product delete করবেন?')){db.products=db.products.filter(p=>String(p.id)!==id);persist()}}
+function addToCart(){let p=db.products.find(x=>String(x.id)===$('billProduct').value),q=+$('billQty').value;if(!p||q<=0)return alert('Product ও সঠিক quantity দিন');if(q>p.stock)return alert('পর্যাপ্ত stock নেই');cart.push({product:p.id,name:p.name,qty:q,rate:p.rate,cost:p.cost,unit:p.unit});renderCart()}
+function renderCart(){let subtotal=cart.reduce((s,x)=>s+x.qty*x.rate,0),disc=Math.max(0,+$('discount').value||0),total=Math.max(0,subtotal-disc);$('cartRows').innerHTML=cart.map((x,i)=>`<tr><td>${esc(x.name)}</td><td>${x.qty} ${x.unit}</td><td>${money(x.rate)}</td><td>${money(x.qty*x.rate)}</td><td><button class="btn red" onclick="removeCart(${i})">×</button></td></tr>`).join('')||'<tr><td colspan="5">No products added</td></tr>';$('billTotal').textContent='Total: '+money(total);$('printRows').innerHTML=cart.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${x.qty} ${x.unit}</td><td>${money(x.rate)}</td><td>${money(x.qty*x.rate)}</td></tr>`).join('');$('printTotal').textContent='Total: '+money(total);$('printCustomer').textContent=$('billCustomer').value||'Walk-in Customer';$('printMobile').textContent=$('billMobile').value?'Mobile: '+$('billMobile').value:'';$('printInv').textContent='Invoice: '+$('invNo').value;$('printDate').textContent='Date: '+$('invDate').value;$('printNote').textContent=$('billNote').value;$('printPaid').textContent='Paid: '+money($('paid').value)+' | Due: '+money(total-(+$('paid').value||0))}
+function removeCart(i){cart.splice(i,1);renderCart()}
+function clearBill(){cart=[];$('billCustomer').value='';$('billMobile').value='';$('paid').value=0;$('discount').value=0;$('billNote').value='';$('invNo').value='';prepareBill()}
+function saveBill(){if(!cart.length)return alert('প্রথমে product যোগ করুন');let total=Math.max(0,cart.reduce((s,x)=>s+x.qty*x.rate,0)-(+$('discount').value||0)),paid=Math.min(total,Math.max(0,+$('paid').value||0));for(let x of cart){let p=db.products.find(p=>p.id===x.product);if(!p||p.stock<x.qty)return alert('Stock পরিবর্তন হয়েছে। আবার যাচাই করুন।')}cart.forEach(x=>{let p=db.products.find(p=>p.id===x.product);p.stock-=x.qty});let b={id:Date.now(),invoice:$('invNo').value,date:$('invDate').value,customer:$('billCustomer').value||'Walk-in Customer',mobile:$('billMobile').value,items:cart.map(x=>({...x})),discount:+$('discount').value||0,total,paid,due:total-paid,note:$('billNote').value};db.bills.unshift(b);let c=db.customers.find(x=>x.name.toLowerCase()===b.customer.toLowerCase());if(c){c.due=(c.due||0)+b.due}else if(b.customer!=='Walk-in Customer'){db.customers.push({id:Date.now()+1,name:b.customer,mobile:b.mobile,address:'',due:b.due})}persist();alert('Bill saved successfully');clearBill();showPage('history')}
+function shareBill(){let msg=`${db.settings.name}\nInvoice: ${$('invNo').value}\nCustomer: ${$('billCustomer').value}\nDate: ${$('invDate').value}\n${cart.map(x=>x.name+' x '+x.qty+' = '+money(x.qty*x.rate)).join('\n')}\n${$('billTotal').textContent}\nPaid: ${money($('paid').value)}`;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}
+function addCustomer(){let name=$('cName').value.trim();if(!name)return alert('Customer name দিন');db.customers.push({id:Date.now(),name,mobile:$('cMobile').value,address:$('cAddress').value,due:0});$('cName').value=$('cMobile').value=$('cAddress').value='';persist()}
+function renderCustomers(){$('customerRows').innerHTML=db.customers.map(c=>`<tr><td><b>${esc(c.name)}</b><br>${esc(c.mobile||'')}</td><td>${esc(c.address||'')}</td><td>${money(c.due)}</td><td><button class="btn light" onclick="receiveDue('${c.id}')">Receive</button><button class="btn red" onclick="deleteCustomer('${c.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="4">No customers</td></tr>'}
+function receiveDue(id){let c=db.customers.find(x=>String(x.id)===id),n=+(prompt('কত টাকা জমা নিলেন?',c.due)||0);if(n>0){let left=n;db.bills.filter(b=>b.customer.toLowerCase()===c.name.toLowerCase()&&b.due>0).forEach(b=>{let take=Math.min(left,b.due);b.due-=take;b.paid+=take;left-=take});c.due=Math.max(0,(c.due||0)-n);persist()}}
+function deleteCustomer(id){if(confirm('Customer delete করবেন?')){db.customers=db.customers.filter(x=>String(x.id)!==id);persist()}}
+function savePurchase(){let p=db.products.find(x=>String(x.id)===$('purchaseProduct').value),q=+$('purchaseQty').value,r=+$('purchaseRate').value;if(!p||q<=0)return alert('Product ও quantity দিন');p.stock+=q;p.cost=r;db.purchases.unshift({date:$('purchaseDate').value||today(),supplier:$('supplier').value,product:p.name,qty:q,rate:r,total:q*r});persist();alert('Purchase saved and stock updated')}
+function renderPurchases(){$('purchaseRows').innerHTML=db.purchases.map(x=>`<div style="padding:8px;border-bottom:1px solid #eee">${x.date} — ${esc(x.product)}: ${x.qty} × ${money(x.rate)} = <b>${money(x.total)}</b><br><span class="muted">${esc(x.supplier||'')}</span></div>`).join('')||'<div class="empty">No purchase records</div>'}
+function renderHistory(){let q=($('historySearch')?.value||'').toLowerCase();$('historyRows').innerHTML=db.bills.filter(b=>(b.invoice+b.customer+b.mobile).toLowerCase().includes(q)).map(b=>`<tr><td>${b.invoice}</td><td>${b.date}</td><td>${esc(b.customer)}</td><td>${money(b.total)}</td><td>${money(b.due)}</td><td><button class="btn light" onclick="viewBill('${b.id}')">View</button></td></tr>`).join('')||'<tr><td colspan="6">No bills found</td></tr>'}
+function viewBill(id){let b=db.bills.find(x=>String(x.id)===id);if(!b)return;showPage('billing');cart=b.items.map(x=>({...x}));$('invNo').value=b.invoice;$('invDate').value=b.date;$('billCustomer').value=b.customer;$('billMobile').value=b.mobile;$('paid').value=b.paid;$('discount').value=b.discount;$('billNote').value=b.note||'';renderCart()}
+function renderDashboard(){let sales=db.bills.reduce((s,b)=>s+b.total,0),pur=db.purchases.reduce((s,p)=>s+p.total,0),due=db.bills.reduce((s,b)=>s+b.due,0);$('dSales').textContent=money(sales);$('dPurchase').textContent=money(pur);$('dDue').textContent=money(due);$('dStock').textContent=db.products.length;$('recentBills').innerHTML=db.bills.slice(0,5).map(b=>`<div style="padding:7px;border-bottom:1px solid #eee">${b.invoice} — ${esc(b.customer)} — <b>${money(b.total)}</b></div>`).join('')||'<div class="empty">এখনও কোনো বিল নেই</div>'}
+function renderReports(){let sales=db.bills.reduce((s,b)=>s+b.total,0),pur=db.purchases.reduce((s,p)=>s+p.total,0),due=db.bills.reduce((s,b)=>s+b.due,0),profit=db.bills.reduce((s,b)=>s+b.items.reduce((a,x)=>a+x.qty*(x.rate-x.cost),0)-b.discount,0);$('rSales').textContent=money(sales);$('rPurchase').textContent=money(pur);$('rProfit').textContent=money(profit);$('rDue').textContent=money(due)}
+function backupData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BandanaTea-Backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.settings||!x.products||!x.bills)throw 0;if(confirm('বর্তমান ডেটার বদলে Backup restore করবেন?')){db=x;persist();alert('Backup restored')}}catch(_){alert('ভুল Backup file')}};r.readAsText(f)}
+function exportCSV(){let rows=[['Invoice','Date','Customer','Mobile','Total','Paid','Due'],...db.bills.map(b=>[b.invoice,b.date,b.customer,b.mobile,b.total,b.paid,b.due])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='BandanaTea-Bills.csv';a.click()}
+function clearAll(){if(confirm('সতর্কতা: সব customer, bill, stock ও settings মুছে যাবে। নিশ্চিত?')&&confirm('শেষবার নিশ্চিত করুন—Backup নিয়েছেন তো?')){localStorage.removeItem(KEY);location.reload()}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+['billCustomer','billMobile','billNote','paid','discount'].forEach(id=>$(id).addEventListener('input',renderCart));
+$('invDate').value=today();$('purchaseDate').value=today();refresh();prepareBill();
+</script></body></html>
