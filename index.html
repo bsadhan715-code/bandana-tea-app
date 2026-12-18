@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bandana Tea Billing</title>
+<style>
+body{font-family:Arial;background:#fff8e8;margin:0;padding:15px}
+header{background:#8b2500;color:white;padding:20px;text-align:center;border-radius:12px}
+.card{background:white;padding:15px;margin-top:15px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+input{width:95%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px}
+button{background:#8b2500;color:white;padding:12px;border:0;border-radius:7px;margin:5px}
+</style>
+</head>
+<body>
+<header>
+<h2>🍃 BANDANA TEA</h2>
+<p>Tea Business Billing System</p>
+</header>
+<div class="card">
+<h3>নতুন বিল তৈরি</h3>
+<input id="customer" placeholder="দোকানদারের নাম">
+<input id="phone" placeholder="মোবাইল নম্বর">
+<input id="qty" type="number" placeholder="চায়ের পরিমাণ (KG)">
+<input id="rate" type="number" placeholder="প্রতি KG দাম">
+<button onclick="makeBill()">বিল তৈরি করুন</button>
+</div>
+<div class="card" id="result">
+<h3>বিলের হিসাব</h3>
+এখনও কোনো বিল তৈরি হয়নি।
+</div>
+<script>
+function makeBill(){
+let c=document.getElementById('customer').value;
+let p=document.getElementById('phone').value;
+let q=Number(document.getElementById('qty').value);
+let r=Number(document.getElementById('rate').value);
+if(!c||!q||!r){alert('সব তথ্য পূরণ করুন');return}
+let total=q*r;
+document.getElementById('result').innerHTML=
+'<h3>🍃 BANDANA TEA</h3><p>Customer: '+c+
+'</p><p>Phone: '+p+'</p><p>Quantity: '+q+
+' KG</p><p>Rate: ₹'+r+'</p><h2>Total: ₹'+total+
+'</h2><button onclick="window.print()">Print Bill / PDF</button>';
+}
+</script>
+</body>
+</html>
