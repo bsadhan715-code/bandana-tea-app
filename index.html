@@ -1,49 +1,96 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073b2a"><link rel="manifest" href="manifest.webmanifest">
 <title>Bandana Tea Billing</title>
 <style>
-body{font-family:Arial;background:#fff8e8;margin:0;padding:15px}
-header{background:#8b2500;color:white;padding:20px;text-align:center;border-radius:12px}
-.card{background:white;padding:15px;margin-top:15px;border-radius:12px;box-shadow:0 2px 8px #ddd}
-input{width:95%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px}
-button{background:#8b2500;color:white;padding:12px;border:0;border-radius:7px;margin:5px}
+:root{--green:#073b2a;--green2:#0c6243;--gold:#d8ad4c;--bg:#f4f6f2;--ink:#17231d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#052b20,#0c6243);color:#fff;padding:18px 16px 20px;border-bottom:4px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:58px;height:58px;flex:none}.brand h1{font: bold 25px Georgia;margin:0;color:#f4d27e}.brand small{display:block;color:#e6e9e2}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#fff;position:sticky;top:0;z-index:3;box-shadow:0 2px 8px #0001}
+nav button{white-space:nowrap;border:1px solid #d8dfd8;background:#fff;border-radius:20px;padding:9px 13px;color:var(--green);font-weight:650}
+nav button.active{background:var(--green);color:#fff}
+main{padding:14px;max-width:1000px;margin:auto}.panel{display:none}.panel.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card,.box{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 9px #142b1b0c;border:1px solid #e7ece6}
+.card span{font-size:12px;color:#68776d}.card strong{display:block;font-size:22px;margin-top:5px;color:var(--green)}
+h2{font-size:19px;margin:8px 0 13px;color:var(--green)}h3{font-size:16px;margin:4px 0 12px}
+label{display:block;font-size:13px;color:#53645a;margin:9px 0 4px}input,select,textarea{width:100%;padding:11px;border:1px solid #d6ded6;border-radius:9px;background:#fff;font:inherit;color:#18251d}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:0;border-radius:9px;background:var(--green);color:#fff;padding:11px 14px;font-weight:650;margin-top:10px;cursor:pointer}.btn.gold{background:#b98b2f;color:#1d1b12}.btn.light{background:#eaf1eb;color:var(--green)}.btn.danger{background:#a83232}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px;margin-top:10px}th,td{padding:9px 7px;border-bottom:1px solid #e8eee8;text-align:left}th{background:#edf3ed;color:#244333}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.muted{color:#708076;font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap}
+.bill{background:white;padding:18px;border:1px solid #ddd;border-radius:10px;margin-top:12px}
+.billhead{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:10px}.billhead h2{margin:0;color:#063b29;font: bold 23px Georgia}
+.total{font-size:20px;font-weight:800;text-align:right;color:var(--green)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#18271e;color:white;padding:10px 16px;border-radius:20px;display:none;z-index:10}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}main{padding:22px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+@media print{header,nav,.no-print,#toast{display:none!important}body{background:white}.panel{display:none!important}#bill.panel{display:block!important}main{padding:0}.bill{border:0}}
 </style>
 </head>
 <body>
-<header>
-<h2>🍃 BANDANA TEA</h2>
-<p>Tea Business Billing System</p>
-</header>
-<div class="card">
-<h3>নতুন বিল তৈরি</h3>
-<input id="customer" placeholder="দোকানদারের নাম">
-<input id="phone" placeholder="মোবাইল নম্বর">
-<input id="qty" type="number" placeholder="চায়ের পরিমাণ (KG)">
-<input id="rate" type="number" placeholder="প্রতি KG দাম">
-<button onclick="makeBill()">বিল তৈরি করুন</button>
-</div>
-<div class="card" id="result">
-<h3>বিলের হিসাব</h3>
-এখনও কোনো বিল তৈরি হয়নি।
-</div>
+<header><div class="brand">
+<svg class="logo" viewBox="0 0 100 100" aria-label="Bandana Tea logo"><path d="M8 25Q50 2 92 25V77Q50 99 8 77Z" fill="#05291f" stroke="#e3b94f" stroke-width="4"/><path d="M25 34L31 19L42 29L50 12L58 29L69 19L75 34" fill="none" stroke="#e8c15c" stroke-width="4"/><path d="M50 35C32 42 35 62 50 67C65 61 68 43 50 35Z" fill="#70a65b"/><path d="M50 40V63" stroke="#eaf0d7" stroke-width="2"/><text x="50" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#f1d27a">B T</text></svg>
+<div><h1 id="headName">Bandana Tea</h1><small>Professional Billing & Business Manager</small></div></div></header>
+<nav id="tabs">
+<button class="active" data-tab="home">Dashboard</button><button data-tab="billing">New Bill</button><button data-tab="products">Products / Stock</button><button data-tab="customers">Customers</button><button data-tab="records">Bills & Reports</button><button data-tab="settings">Settings</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<h2>Business Overview</h2><div class="cards">
+<div class="card"><span>Total Sales</span><strong id="sales">₹0</strong></div><div class="card"><span>Stock Available</span><strong id="stock">0 kg</strong></div><div class="card"><span>Customers</span><strong id="custCount">0</strong></div><div class="card"><span>Due Amount</span><strong id="due">₹0</strong></div></div>
+<div class="box" style="margin-top:14px"><h3>Quick Actions</h3><div class="actions"><button class="btn" onclick="tab('billing')">＋ Create Bill</button><button class="btn light" onclick="tab('products')">Manage Stock</button><button class="btn light" onclick="tab('customers')">Add Customer</button></div><p class="muted">আপনার ব্যবসার হিসাব এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকবে। নিয়মিত Backup নিন।</p></div>
+</section>
+<section id="billing" class="panel">
+<h2>Create New Invoice</h2><div class="layout"><div class="box">
+<label>Customer</label><select id="billCustomer"></select><label>Product</label><select id="billProduct"></select>
+<div class="grid2"><div><label>Quantity (kg)</label><input id="qty" type="number" min="0.01" step="0.01" value="1"></div><div><label>Rate (₹ / kg)</label><input id="rate" type="number" min="0" step="0.01"></div></div>
+<div class="grid2"><div><label>Discount (₹)</label><input id="discount" type="number" value="0"></div><div><label>GST %</label><input id="gst" type="number" value="0"></div></div>
+<label>Paid Amount (₹)</label><input id="paid" type="number" value="0"><button class="btn" onclick="createBill()">Create & Save Bill</button>
+</div><div class="box"><h3>Invoice Preview</h3><p class="muted">বিল তৈরি হলে এখানে প্রিন্ট / WhatsApp শেয়ারের জন্য দেখাবে।</p><div id="preview"></div></div></div>
+</section>
+<section id="products" class="panel">
+<h2>Products & Stock</h2><div class="box"><h3>Add / Edit Product</h3><input type="hidden" id="pId"><label>Product Name</label><input id="pName" placeholder="Assam CTC Premium"><div class="grid2"><div><label>Purchase Rate / kg</label><input id="pCost" type="number" step=".01"></div><div><label>Selling Rate / kg</label><input id="pPrice" type="number" step=".01"></div></div><div class="grid2"><div><label>Stock (kg)</label><input id="pStock" type="number" step=".01"></div><div><label>Low stock alert (kg)</label><input id="pAlert" type="number" value="5"></div></div><button class="btn" onclick="saveProduct()">Save Product</button></div><div id="productList"></div>
+</section>
+<section id="customers" class="panel">
+<h2>Customer / Dealer Management</h2><div class="box"><h3>Add / Edit Customer</h3><input type="hidden" id="cId"><label>Customer / Shop Name</label><input id="cName"><div class="grid2"><div><label>Mobile Number</label><input id="cPhone" inputmode="tel"></div><div><label>Area</label><input id="cArea" placeholder="Santipur"></div></div><label>Address</label><input id="cAddress"><button class="btn" onclick="saveCustomer()">Save Customer</button></div><div id="customerList"></div>
+</section>
+<section id="records" class="panel"><h2>Bills & Reports</h2><div class="cards"><div class="card"><span>Invoices</span><strong id="billCount">0</strong></div><div class="card"><span>Total Profit (approx.)</span><strong id="profit">₹0</strong></div><div class="card"><span>Collected</span><strong id="collected">₹0</strong></div><div class="card"><span>Outstanding</span><strong id="outstanding">₹0</strong></div></div><div id="billList"></div><button class="btn light" onclick="exportData()">Download Backup (JSON)</button><button class="btn light" onclick="document.getElementById('restore').click()">Restore Backup</button><input id="restore" type="file" accept=".json" hidden onchange="importData(event)"></section>
+<section id="settings" class="panel"><h2>Business Settings — সব Edit করুন</h2><div class="box"><div class="grid2"><div><label>Business Name</label><input id="sName"></div><div><label>Mobile Number</label><input id="sPhone"></div></div><label>Address</label><textarea id="sAddress" rows="2"></textarea><div class="grid2"><div><label>GSTIN</label><input id="sGst"></div><div><label>PAN</label><input id="sPan"></div></div><div class="grid2"><div><label>Invoice Prefix</label><input id="sPrefix"></div><div><label>Currency Symbol</label><input id="sCurrency"></div></div><label>Invoice Footer / Note</label><input id="sFooter"><button class="btn gold" onclick="saveSettings()">Save Business Details</button><p class="muted">লোগো ও ব্যবসার তথ্যসহ বিলের হেডার এখানে আপডেট হবে।</p></div><div class="box" style="margin-top:12px"><h3>Data & Privacy</h3><p class="muted">এই সংস্করণে তথ্য আপনার ডিভাইসেই থাকে; ক্লাউডে স্বয়ংক্রিয় sync হয় না। Browser data মুছে গেলে তথ্য হারাতে পারে—Backup রাখুন।</p><button class="btn danger" onclick="if(confirm('সব অ্যাপ ডেটা মুছে ফেলবেন?')){localStorage.removeItem('btData');location.reload()}">Reset All Data</button></div></section>
+<section id="bill" class="panel"><div class="no-print actions"><button class="btn" onclick="window.print()">Print / Save PDF</button><button class="btn gold" onclick="shareBill()">Share on WhatsApp</button><button class="btn light" onclick="tab('records')">Back</button></div><div id="printBill" class="bill"></div></section>
+</main><div id="toast"></div>
 <script>
-function makeBill(){
-let c=document.getElementById('customer').value;
-let p=document.getElementById('phone').value;
-let q=Number(document.getElementById('qty').value);
-let r=Number(document.getElementById('rate').value);
-if(!c||!q||!r){alert('সব তথ্য পূরণ করুন');return}
-let total=q*r;
-document.getElementById('result').innerHTML=
-'<h3>🍃 BANDANA TEA</h3><p>Customer: '+c+
-'</p><p>Phone: '+p+'</p><p>Quantity: '+q+
-' KG</p><p>Rate: ₹'+r+'</p><h2>Total: ₹'+total+
-'</h2><button onclick="window.print()">Print Bill / PDF</button>';
+const defaults={settings:{name:'Bandana Tea',phone:'',address:'Santipur, Nadia, West Bengal',gst:'',pan:'',prefix:'BT',currency:'₹',footer:'Thank you for your business!'},products:[],customers:[],bills:[]};
+let db=JSON.parse(localStorage.getItem('btData')||'null')||defaults, currentBill=null;
+const $=id=>document.getElementById(id), money=n=>(db.settings.currency||'₹')+Number(n||0).toFixed(2);
+function save(){localStorage.setItem('btData',JSON.stringify(db));render()}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
+function tab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function render(){
+$('headName').textContent=db.settings.name;$('sales').textContent=money(db.bills.reduce((a,b)=>a+b.total,0));
+$('stock').textContent=db.products.reduce((a,p)=>a+Number(p.stock),0).toFixed(2)+' kg';$('custCount').textContent=db.customers.length;
+$('due').textContent=money(db.bills.reduce((a,b)=>a+b.due,0));$('billCount').textContent=db.bills.length;
+$('profit').textContent=money(db.bills.reduce((a,b)=>a+b.profit,0));$('collected').textContent=money(db.bills.reduce((a,b)=>a+b.paid,0));$('outstanding').textContent=$('due').textContent;
+$('productList').innerHTML='<table><tr><th>Product</th><th>Stock</th><th>Rate/kg</th><th>Action</th></tr>'+db.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.stock} kg</td><td>${money(p.price)}</td><td><button onclick="editProduct('${p.id}')">Edit</button> <button onclick="delProduct('${p.id}')">×</button></td></tr>`).join('')+'</table>';
+$('customerList').innerHTML='<table><tr><th>Shop / Customer</th><th>Mobile</th><th>Area</th><th>Action</th></tr>'+db.customers.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${esc(c.area)}</td><td><button onclick="editCustomer('${c.id}')">Edit</button> <button onclick="delCustomer('${c.id}')">×</button></td></tr>`).join('')+'</table>';
+$('billCustomer').innerHTML=db.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');$('billProduct').innerHTML=db.products.map(p=>`<option value="${p.id}">${esc(p.name)} — ${p.stock}kg</option>`).join('');
+$('billList').innerHTML=db.bills.slice().reverse().map(b=>`<div class="box" style="margin-top:9px"><div class="row"><b>${b.no}</b><b>${money(b.total)}</b></div><div class="muted">${esc(b.customer)} · ${b.date} · Due ${money(b.due)}</div><button class="btn light" onclick="showBill('${b.id}')">View / Share</button></div>`).join('');
 }
-</script>
-</body>
-</html>
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveProduct(){let name=$('pName').value.trim();if(!name)return toast('Product name দিন');let id=$('pId').value||Date.now().toString(),old=db.products.find(p=>p.id===id);let p={id,name,cost:+$('pCost').value||0,price:+$('pPrice').value||0,stock:+$('pStock').value||0,alert:+$('pAlert').value||0};if(old)Object.assign(old,p);else db.products.push(p);['pId','pName','pCost','pPrice','pStock'].forEach(x=>$(x).value='');save();toast('Product saved')}
+function editProduct(id){let p=db.products.find(x=>x.id===id);$('pId').value=p.id;$('pName').value=p.name;$('pCost').value=p.cost;$('pPrice').value=p.price;$('pStock').value=p.stock;$('pAlert').value=p.alert;tab('products')}
+function delProduct(id){if(confirm('Delete product?')){db.products=db.products.filter(p=>p.id!==id);save()}}
+function saveCustomer(){let name=$('cName').value.trim();if(!name)return toast('Customer name দিন');let id=$('cId').value||Date.now().toString(),c={id,name,phone:$('cPhone').value,area:$('cArea').value,address:$('cAddress').value};let old=db.customers.find(x=>x.id===id);if(old)Object.assign(old,c);else db.customers.push(c);['cId','cName','cPhone','cArea','cAddress'].forEach(x=>$(x).value='');save();toast('Customer saved')}
+function editCustomer(id){let c=db.customers.find(x=>x.id===id);$('cId').value=c.id;$('cName').value=c.name;$('cPhone').value=c.phone;$('cArea').value=c.area;$('cAddress').value=c.address;tab('customers')}
+function delCustomer(id){if(confirm('Delete customer?')){db.customers=db.customers.filter(c=>c.id!==id);save()}}
+$('billProduct').onchange=()=>{let p=db.products.find(p=>p.id===$('billProduct').value);if(p)$('rate').value=p.price};
+function createBill(){let p=db.products.find(p=>p.id===$('billProduct').value),c=db.customers.find(c=>c.id===$('billCustomer').value),q=+$('qty').value;if(!p||!c)return toast('আগে Product ও Customer যোগ করুন');if(q<=0||q>p.stock)return toast('Stock বা quantity ঠিক নেই');let sub=q*(+$('rate').value),disc=+$('discount').value,gst=+$('gst').value,tax=Math.max(0,sub-disc)*gst/100,total=Math.max(0,sub-disc)+tax,paid=+$('paid').value;let b={id:Date.now().toString(),no:(db.settings.prefix||'BT')+'-'+(db.bills.length+1).toString().padStart(4,'0'),date:new Date().toLocaleDateString('en-IN'),customer:c.name,phone:c.phone,product:p.name,qty:q,rate:+$('rate').value,discount:disc,gst,total,paid,due:Math.max(0,total-paid),profit:(q*(+$('rate').value-p.cost))-disc};p.stock-=q;db.bills.push(b);currentBill=b;save();showBill(b.id);toast('Bill saved')}
+function showBill(id){let b=db.bills.find(x=>x.id===id);if(!b)return;currentBill=b;let s=db.settings;$('printBill').innerHTML=`<div class="billhead"><h2>${esc(s.name)}</h2><div>${esc(s.address)}</div><div>Mobile: ${esc(s.phone)} · GSTIN: ${esc(s.gst)} · PAN: ${esc(s.pan)}</div><h3>TAX INVOICE / CASH MEMO</h3></div><p><b>Invoice:</b> ${b.no}<br><b>Date:</b> ${b.date}<br><b>Customer:</b> ${esc(b.customer)}<br><b>Mobile:</b> ${esc(b.phone)}</p><table><tr><th>Product</th><th>Qty</th><th>Rate</th><th>Amount</th></tr><tr><td>${esc(b.product)}</td><td>${b.qty} kg</td><td>${money(b.rate)}</td><td>${money(b.qty*b.rate)}</td></tr></table><p>Discount: ${money(b.discount)}<br>GST (${b.gst}%): ${money(Math.max(0,b.qty*b.rate-b.discount)*b.gst/100)}</p><p class="total">Total: ${money(b.total)}</p><p>Paid: ${money(b.paid)}<br><b>Due: ${money(b.due)}</b></p><hr><p style="text-align:center">${esc(s.footer)}</p>`;tab('bill')}
+function shareBill(){if(!currentBill)return;let b=currentBill,s=db.settings;let msg=`${s.name}\nInvoice: ${b.no}\nCustomer: ${b.customer}\nProduct: ${b.product} ${b.qty}kg\nTotal: ${money(b.total)}\nPaid: ${money(b.paid)}\nDue: ${money(b.due)}\n${s.phone}`;let phone=(b.phone||'').replace(/\D/g,'');window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank')}
+function saveSettings(){db.settings={name:$('sName').value,phone:$('sPhone').value,address:$('sAddress').value,gst:$('sGst').value,pan:$('sPan').value,prefix:$('sPrefix').value,currency:$('sCurrency').value,footer:$('sFooter').value};save();toast('Business details updated')}
+function fillSettings(){let s=db.settings;for(let [k,id] of Object.entries({name:'sName',phone:'sPhone',address:'sAddress',gst:'sGst',pan:'sPan',prefix:'sPrefix',currency:'sCurrency',footer:'sFooter'}))$(id).value=s[k]||''}
+function exportData(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='BandanaTea-backup.json';a.click();URL.revokeObjectURL(u)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);save();fillSettings();toast('Backup restored')}catch{toast('Invalid backup file')}};r.readAsText(f)}
+fillSettings();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
